@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A negative answer to Gilman's question on arborescence ratios},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Eulerian orientations; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\arb}{\operatorname{arb}}
+\newcommand{\mina}{\operatorname{minarb}}
+\newcommand{\maxa}{\operatorname{maxarb}}
+\title{A negative answer to Gilman's question\\on arborescence ratios}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A ring of triangles, with one edge subdivided at odd orders, answers Pico Gilman's Question~4.5 (\emph{Ratios of Bounds on Arborescences}, arXiv:2612.00800v1, \S4, p.~17) in the negative for every order $N\ge7$.
+Its ratio of maximum to minimum arborescence counts over Eulerian orientations has exponential base $\sqrt2$.
+For the six-neighbour circulant, a bound on random directed cycles and a determinant estimate give a strictly smaller ratio and an upper exponential rate of $33/25$.
+\end{abstract}
+
+\section{Two routes between consecutive vertices}
+
+Gilman \cite[\S4, Question~4.5, p.~17]{G} asks of the circulant with steps
+$\pm1,\pm2,\pm3$,
+\textquotedblleft Does this maximize $\frac{\maxa(H)}{\mina(H)}$ as a function of the number of vertices?\textquotedblright{}
+A ring with two routes between successive junctions beats it at every admissible order.
+Gilman's two translation-invariant orientations give an exponential lower bound
+\cite[Theorem~1.8, p.~3]{G}. To compare the graphs we need an upper bound
+that covers \emph{all} Eulerian orientations of the circulant.
+
+For a connected simple graph $H$ of positive even degrees, let $\arb(D)$
+count spanning trees directed towards a fixed root in an Eulerian orientation
+$D$ of $H$. Directing an Euler tour gives such an orientation. Balance at
+each vertex gives balance across every cut, hence strong connectivity.
+The out-Laplacian (outdegree matrix minus adjacency matrix) has zero row
+and column sums, so its cofactors coincide. Indeed, its adjugate has
+constant rows and columns by the one-dimensional nullspaces, and the
+directed matrix-tree theorem identifies each principal cofactor with the
+corresponding rooted count. Thus the root is immaterial. Write $\maxa(H)$
+and $\mina(H)$ for the extreme counts and $R(H)=\maxa(H)/\mina(H)$.
+
+Put $m=\lfloor N/2\rfloor$. To form $T_N$, start with a cycle of $m$ junctions.
+Beside every edge add a second path of length two with its own new vertex.
+For odd $N$ lengthen one such path to three edges. The junctions have degree
+four and all other vertices have degree two.
+
+\begin{theorem}\label{main}
+Let $N\ge7$, $m=\lfloor N/2\rfloor$, and let $C_N$ be the graph on
+$\mathbb Z/N\mathbb Z$ with differences $\pm1,\pm2,\pm3$. Form $T_N$ from
+an $m$-cycle by adding an internally disjoint path beside each edge, all
+of length two except one of length three when $N$ is odd. Over Eulerian
+orientations, the minimum and maximum inward tree counts at a fixed root
+of $T_N$ are $m$ and $2^{m-1}$. Their maximum-to-minimum ratio satisfies
+$R(T_N)>R(C_N)$, and
+\[
+ \limsup_{N\to\infty} R(C_N)^{1/N}\le\frac{33}{25}
+ <\sqrt2=\lim_{N\to\infty}R(T_N)^{1/N}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof of the two counts]
+Balance directs each path consistently. If $a_i$ routes run clockwise
+from junction $i$ to $i+1$ (indices modulo $m$), junction $i$ has outdegree
+$a_i+2-a_{i-1}=2$. Thus all $a_i$ equal one number $a\in\{0,1,2\}$.
+Root at a junction. Every internal vertex has a forced outgoing arc,
+so we may replace each route by one labelled arc. A choice of outgoing
+arcs at the other junctions reaches the root exactly when the expanded
+choices do.
+
+For $a=0$ or $2$, the two choices at each nonroot junction both advance
+around the cycle in the same direction. All $2^{m-1}$ choices work.
+For $a=1$, each link has one arc each way. Deleting one link and
+directing the remaining path towards the root gives exactly the $m$
+possibilities. All three patterns occur, and $2^{m-1}>m$ for $m\ge3$.
+\end{proof}
+
+Suppressing the internal vertices gives the doubled cycle. Its symmetric
+orientation minimizes the count by Bandekar et al.~\cite[Theorem~1.13]{B}.
+The same minimum follows from Liu and Xu \cite[Theorem~1.1, p.~2]{LX}:
+draw the added paths outside the cycle and direct them against the clockwise
+edges to make incoming and outgoing arcs alternate. The direct count also
+classifies all maximizing orientations. This gives the extrema requested
+in Gilman's Question~1.1 \cite[p.~1]{G} for this family.
+
+\section{How many choices can reach the root?}
+
+Counting three outgoing choices at each nonroot vertex gives $3^{N-1}$
+\cite[proof of Proposition~1.8]{B}. We improve the constant by counting
+vertices that cannot lie on a directed cycle of the chosen arcs.
+
+\begin{lemma}\label{cycle}
+In a simple oriented graph on $N$ vertices with indegree and outdegree
+three everywhere, the number of spanning trees directed towards any
+specified root is at most $(49/81)3^{N-1}$.
+\end{lemma}
+\begin{proof}
+We may assume connectivity, since otherwise the count is zero.
+Let each vertex independently choose a uniform outgoing arc, giving a map
+$f$ from vertices to vertices. For a fixed root $v$, deleting its choice
+gives an inward tree precisely when $f$ has a unique directed cycle and
+$v$ lies on it. Indeed, iteration from every vertex ends on some cycle,
+and removal of the arc out of $v$ must leave every vertex able to reach $v$.
+The probability of this event is $\arb(D)/3^{N-1}$ for the given orientation $D$.
+
+Let $P$ be the three in-neighbours of $v$. With probability $8/27$, none
+chooses $v$. With probability $12/27$, exactly one does, say $u$, uniform
+in $P$. In this second case $v$ cannot be on a cycle if nobody chooses $u$.
+Given the identity of $u$, the other two members of $P$ now choose
+independently between their two remaining options. All choices outside
+$P$ retain their original law. If $t_u$ arcs from $P$ enter $u$, the
+conditional probability that nobody chooses $u$ is therefore
+\[
+ (1/2)^{t_u}(2/3)^{3-t_u}=(8/27)(3/4)^{t_u}.
+\]
+Here $u$ has no loop, and $v$ cannot point back to $u$. There are at
+most three arcs within $P$, so the average of $t_u$ is at most one.
+By the arithmetic-geometric mean inequality the average probability
+is at least $(8/27)(3/4)=2/9$. Thus the probability of a cycle through
+$v$ is at most $1-8/27-(12/27)(2/9)=49/81$.
+\end{proof}
+
+\section{What the skew part contributes}
+
+Bandekar et al.~\cite[Theorem~3.6, p.~18]{B} bound the count below by
+the undirected spanning-tree count divided by $2^{N-1}$. For the circulant
+the skew part of the Laplacian gives an extra exponential factor.
+
+\begin{lemma}\label{skew}
+Let $D$ be any Eulerian orientation of the circulant $C_N$ with steps
+$\pm1,\pm2,\pm3$ modulo $N\ge7$. Write $\tau(C_N)$ for its undirected
+spanning-tree count and $\arb(D)$ for its inward tree count at one root.
+Then
+\[
+ \arb(D)\ge \frac{\tau(C_N)}{2^{N-1}}\,q_N^{N/12},
+ \qquad q_7=85/49,\qquad q_N=13/9\quad(N\ge8).
+\]
+\end{lemma}
+\begin{proof}
+On the orthogonal complement $V$ of the constant vectors write the
+out-Laplacian of $D$ as $S+K$, with $S$ symmetric and $K$ skew-symmetric.
+Balance makes $V$ invariant and gives $S=L(C_N)/2$ on $V$, positive definite
+by connectivity. The matrix-tree theorem gives
+\[
+ \frac{2^{N-1}\arb(D)}{\tau(C_N)}
+ =\frac{\det(S+K)}{\det S}=\det(I+B),\qquad B=S^{-1/2}KS^{-1/2}.
+\]
+Indeed, the determinant on $V$ is $N$ times a principal cofactor by
+comparing the linear coefficient of $\det(tI+L)$ for either Laplacian $L$.
+
+The Fourier mode $(z^j)_{j=0}^{N-1}$, $z^N=1$, has undirected Laplacian
+eigenvalue
+\[
+ 6-\sum_{j=1}^3(z^j+z^{-j})=(2-x)(x^2+3x+4),\qquad x=z+z^{-1}.
+\]
+This is at most $9$ since the difference from $9$ is $(1-x)^2+x^3$,
+nonnegative on $[0,2]$ and at least $1-2x-x^2$ on $[-2,0]$.
+For $N=7$ the graph is complete, so $L(C_7)=7I$ on $V$.
+Thus $\|S\|\le h$ in operator norm, with $h=7/2$ for $N=7$ and $h=9/2$ otherwise. In full coordinates the skew part
+has six entries of magnitude $1/2$ per row and column and kills constants.
+Thus $\|K\|\le3$ by the row and column sum bounds and
+$\sum_j s_j(K)^2=3N/2$, where $s_j$ are singular values in decreasing order.
+
+Since $K=S^{1/2}BS^{1/2}$, we have $s_j(K)\le h s_j(B)$.
+Indeed truncating the singular value decomposition of $B$ at rank $j-1$
+gives an approximation to $K$ with error at most $h s_j(B)$,
+and any such rank approximation kills a unit vector in the first $j$
+right singular directions of $K$. Now $(I+B)^T(I+B)=I+B^TB$, so
+\[
+ \log\det(I+B)\ge \frac12\sum_j\log(1+s_j(K)^2/h^2)
+ \ge\frac{\log q_N}{18}\sum_j s_j(K)^2
+ =\frac{N}{12}\log q_N.
+\]
+The second inequality uses the chord of $\log(1+t/h^2)$ on $0\le t\le9$, where $1+9/h^2=q_N$.
+\end{proof}
+
+\section{Comparing the ratios}
+
+The following form of the circulant tree formula of Mednykh and Mednykh
+\cite[Theorem~1 and \S7, item~4]{M} makes the finite correction explicit
+(see also Doi et al.~\cite[Theorem~3.1]{D}).
+Let $u=(-3+i\sqrt7)/2$ and choose $w$ with $w+w^{-1}=u$, $|w|<1$.
+The roots are reciprocal and neither lies on the unit circle since $u$
+is nonreal. Write $r=|w|^{-2}$.
+
+\begin{lemma}
+For the undirected circulant $C_N$ on $N\ge7$ vertices with steps
+$\pm1,\pm2,\pm3$, take $w+w^{-1}=(-3+i\sqrt7)/2$ with $|w|<1$ and
+$r=|w|^{-2}$. Its spanning-tree count is
+$\displaystyle \tau(C_N)=\frac{N}{14}r^N |1-w^N|^4$, where $r>441/100$.
+\end{lemma}
+\begin{proof}
+Multiply the eigenvalues above over $z^N=1$, $z\ne1$, and divide by $N$.
+The factors $2-x=|1-z|^2$ contribute $N^2$ since
+$\prod_{z\ne1}(1-z)=N$ by evaluating $(t^N-1)/(t-1)$ at $1$.
+For the remaining quadratic use
+\[
+ x^2+3x+4=|u-x|^2,\qquad
+ \prod_{z^N=1}(u-z-z^{-1})
+ = w^{-N}\prod_{z^N=1}(1-wz)(1-w/z)=w^{-N}(1-w^N)^2.
+\]
+The omitted quadratic factor at $z=1$ is $14$, giving the formula.
+Writing $w=|w|e^{i\theta}$ and $t=r+1/r$, the real and imaginary parts
+of $u$ give
+\[
+ 1=\cos^2\theta+\sin^2\theta=\frac9{4(t+2)}+\frac7{4(t-2)}.
+\]
+Thus $t^2-4t-3=0$ and $t=2+\sqrt7$ because $t>2$.
+This exceeds $441/100+100/441$ by squaring after subtracting $2$.
+Since $r>1$ the bound follows.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+At $N=7$, the complete graph has $7^5$ spanning trees. Lemmas~\ref{cycle}
+and~\ref{skew} give
+\[
+ R(C_7)\le\frac{49}{81}\frac{6^6}{7^5}(49/85)^{7/12}<4/3=R(T_7),
+\]
+where the strict inequality follows on taking twelfth powers.
+For $N\ge8$, we have $|w|<1/2$ and $6/(r(13/9)^{1/12})<33/25$, since
+$(6\cdot100\cdot25/(441\cdot33))^{12}<13/9$. The three lemmas yield
+\[
+ R(C_N)<\frac{49}{81}\frac{7(33/25)^N}{3N(1-2^{-N})^4}.
+\]
+Divide this upper bound by $2^{m-1}/m$ and call the result $b_N$.
+Substitution gives $b_8<83/100$ and $b_9<97/100$. For $N\ge8$,
+\[
+ \frac{b_{N+2}}{b_N}
+ <\frac{1089}{1250}\frac{m+1}{m}\frac{N}{N+2}
+ \le\frac{1089}{1250}\frac54\frac9{11}=\frac{891}{1000}.
+\]
+Indeed the last two variable factors have product one at even orders
+and $1+1/(m(2m+3))$ at odd orders, where $m\ge4$.
+This proves the comparisons. Taking $N$th roots gives the asserted rates
+since $m/N\to1/2$ and polynomial factors have limiting root one.
+\end{proof}
+
+The question about the largest possible base preceding Question~4.5
+also has a useful formulation in terms of finite graphs.
+
+\begin{corollary}
+For $N\ge3$ let $M_N$ be the largest ratio of maximum to minimum
+rooted inward tree counts over Eulerian orientations of a connected
+simple Eulerian graph on $N$ vertices, maximizing over all such graphs.
+Then
+\[
+ \sqrt2\le \lim_{N\to\infty} M_N^{1/N}
+ =\sup_{k\ge3} M_k^{1/(k-1)}\le2.
+\]
+\end{corollary}
+\begin{proof}
+The maximum exists by finiteness. Each orientation has at most the
+undirected tree count, and at least $2^{1-N}$ times that count by
+\cite[Theorem~3.6]{B}. Joining two graphs at one vertex multiplies their
+ratios. Indeed, balance away from the common vertex forces balance there
+in each piece. Rooting there makes both the orientation choices and the
+tree choices independent. Subdividing an edge preserves the ratio by the
+forced outgoing arc argument. Thus for fixed $k\ge3$ and $N\ge k$, joining
+$\lfloor(N-1)/(k-1)\rfloor$ maximizing copies at one vertex and subdividing
+to reach $N$ gives $M_N\ge M_k^{\lfloor(N-1)/(k-1)\rfloor}$. Taking
+$N$th roots shows that the lower limit is at least $M_k^{1/(k-1)}$ for every $k$.
+The upper limit is at most the supremum by definition, and the rings
+give the lower bound $\sqrt2$.
+\end{proof}
+The value of this limit remains undetermined. In particular Gilman's
+base $3/\mu$ \cite[Theorem~1.8]{G} is smaller: the unique real root $\mu$
+of $x^3-3x^2+2x-1$ exceeds $9/4$ by substitution, so $3/\mu<4/3<\sqrt2$.
+
+\newpage
+\section{The case of 24 vertices}
+The \href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Graph/Eulerian/CirculantArborescenceRatioRefutation.lean}{Lean declaration \texttt{result}}
+proves
+$\neg\texttt{extremaClaim}$, the negation of the universal maximum
+assertion for $N\ge7$, using root zero. Its witness is $T_{24}$.
+The two counts are $2048$ and $12$, and the undirected cofactor
+$\tau(C_{24})=5\,284\,358\,088\,818\,688$ gives
+\[
+ R(C_{24})\le 6^{23}/\tau(C_{24})<150<2048/12.
+\]
+The accompanying integer calculation checks these three cofactors and the rational estimates at orders seven through nine.
+The classification for general $m$, the strengthened determinant bound
+and the growth comparison are proved above in writing.
+
+\begin{thebibliography}{9}
+\bibitem{B} A. Bandekar, P. Csikv\'ari, B. Mascuch, D. T\'ark\'anyi,
+M. Telekes and L. T\'othm\'er\'esz,
+\emph{Extremal Number of Arborescences}, Electron. J. Combin.
+\textbf{32} (2025), no.~4, P4.65.
+\href{https://doi.org/10.37236/13517}{doi:10.37236/13517}.
+\bibitem{D} Y. Doi, T. Miezaki, T. Nakamigawa, T. Sakuma, E. Segawa,
+H. Shinohara, S. Tamura, Y. Tanaka and K. Toyota,
+\href{https://oeis.org/A331905/a331905_1.pdf}{\emph{A note on spanning trees}},
+OEIS A331905.
+\bibitem{G} P. Gilman, \emph{Ratios of Bounds on Arborescences} (2026).
+\href{https://arxiv.org/abs/2612.00800v1}{arXiv:2612.00800v1}.
+\bibitem{LX} J. Liu and Z. Xu, \emph{Extremal arborescences in graph orientations}
+(2026). \href{https://arxiv.org/abs/2610.25886v1}{arXiv:2610.25886v1}.
+\bibitem{M} A. D. Mednykh and I. A. Mednykh, \emph{The number of spanning trees
+in circulant graphs, its arithmetic properties and asymptotic},
+Discrete Math. \textbf{342} (2019), 1772--1781.
+\href{https://doi.org/10.1016/j.disc.2018.08.030}{doi:10.1016/j.disc.2018.08.030}.
+\href{https://arxiv.org/abs/1711.00175v2}{arXiv:1711.00175v2}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
